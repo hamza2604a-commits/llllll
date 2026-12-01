@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <style> *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #0b0b18;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #19182e, #111124);
+    border: 1px solid #39305d;
+    box-shadow: 0 0 40px rgba(135, 75, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: #853cff;
+    filter: blur(100px);
+    top: -80px;
+    right: -50px;
+    opacity: 0.4;
+}
+
+.header {
+    text-align: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    border-radius: 22px;
+    font-size: 38px;
+    background: linear-gradient(135deg, #9b5cff, #4934ff);
+    box-shadow: 0 0 30px #7445ff66;
+}
+
+.header h1 {
+    color: white;
+    font-size: 29px;
+    margin-top: 18px;
+    font-weight: 800;
+}
+
+.header h1 span {
+    color: #a47aff;
+}
+
+.header p {
+    color: #9996b5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.input-title {
+    color: #e7e2ff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid #39345a;
+    background: #101020;
+    color: white;
+    outline: none;
+    resize: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+textarea::placeholder {
+    color: #77748f;
+}
+
+textarea:focus {
+    border-color: #9b68ff;
+    box-shadow: 0 0 20px #8d55ff33;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #8b4dff, #573cff);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 7px 20px #713cff44;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #713cff77;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.response-title {
+    color: #e7e2ff;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 25px 0 12px;
+}
+
+.para {
+    min-height: 100px;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid #39345a;
+    background: #101020;
+    color: #c7c2dc;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #77748f;
+    font-size: 11px;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 22px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <div class="icon">🤖</div>
+
+        <h1>AI <span>Assistant</span></h1>
+
+        <p>Your Smart Personal Chatbot</p>
+    </div>
+
+    <div class="input-title">✦ Enter Your Message</div>
+
+    <textarea
+        name="message"
+        id="message"
+        placeholder="Ask me anything... I'm here to help!"
+    ></textarea>
+
+    <button onclick="chatbot()">
+        ✨ Send Message &nbsp; ➜
+    </button>
+
+    <div class="response-title">✦ AI Response</div>
+
+    <p class="para">
+        Your AI response will appear here...
+    </p>
+
+    <div class="footer">
+        POWERED BY ARTIFICIAL INTELLIGENCE ❤️
+    </div>
+
+</div>
+
+
+    <script>
+        async function chatbot(){
+            var message = document.getElementById("message").value
+            var para = document.querySelector(".para")
+            var res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
+method:'POST',
+headers:{
+      "Content-Type": "application/json",
+
+      "Authorization": "Bearer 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"
+},
+body:JSON.stringify({
+    "model": "openai/gpt-oss-120b",
+    "messages": [
+      {
+        "role": "user",
+        "content": message
+      }
+    ]
+})
+            })
+            var data = await res.json()
+            console.log(data);
+            console.log(data.choices[0].message.content);
+          para.innerHTML = data.choices[0].message.content  
+        } 
+        
+    </script>
+</body>
+</html>
